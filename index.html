@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vandoly Trade Hub</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1d;
+            color: white;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+        }
+        .header { margin-bottom: 20px; }
+        .logo { font-size: 24px; font-weight: bold; color: #0088cc; }
+        
+        .game-card {
+            background: #25252b;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #333;
+        }
+        .btn {
+            background: #0088cc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">VANDOLY</div>
+        <p>Выберите игру для трейда:</p>
+    </div>
+
+    <div id="game-list">
+        <div class="game-card">
+            <span>🐾 Adopt Me!</span>
+            <button class="btn" onclick="selectGame('Adopt Me')">Найти трейды</button>
+        </div>
+        <div class="game-card">
+            <span>💎 Pet Simulator 99</span>
+            <button class="btn" onclick="selectGame('PS99')">Найти трейды</button>
+        </div>
+        <div class="game-card">
+            <span>⚔️ Murder Mystery 2</span>
+            <button class="btn" onclick="selectGame('MM2')">Найти трейды</button>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация Telegram Web App
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Разворачивает окно на весь экран
+
+        function selectGame(gameName) {
+            // Пока просто показываем уведомление внутри TG
+            tg.showAlert("Вы выбрали: " + gameName + ". Скоро здесь будет список предметов!");
+        }
+    </script>
+</body>
+</html>
